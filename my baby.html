@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine’s Day 💖</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+/* Main Slider Container */
+.container {
+    display: flex;
+    width: 300vw;
+    height: 100vh;
+    transition: transform 0.6s ease-in-out;
+}
+
+/* Each Slide */
+.slide {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+    color: white;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    color: rgba(255,255,255,0.4);
+    animation: floatUp 8s linear infinite;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Card Style */
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* Buttons */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    margin: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff4d6d;
+    font-weight: bold;
+}
+
+#noBtn {
+    background: #eee;
+    position: relative;
+}
+
+/* Photo Gallery */
+.gallery {
+    position: relative;
+    width: 90%;
+    max-width: 350px;
+    height: 450px;
+    overflow: hidden;
+    border-radius: 20px;
+    margin: auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.gallery img.active {
+    display: block;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: white;
+    font-size: 22px;
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* Message Slide */
+.message {
+    max-width: 500px;
+    line-height: 1.7;
+    text-align: left;
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+
+    <!-- SLIDE 1 (Question) -->
+    <div class="slide">
+        <div class="card">
+            <h2>Will You Be My Valentine? 💘</h2>
+            <button id="yesBtn" onclick="goToSlide(1)">YES 💖</button>
+            <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">NO 😆</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 2 (Photos) -->
+    <div class="slide">
+        <div class="gallery" id="gallery">
+            <img src="denden/photo1.jpg" class="active">
+            <img src="denden/photo2.jpg">
+            <img src="denden/photo3.jpg">
+            <img src="denden/photo4.jpg">
+
+            <button class="arrow prev" onclick="prevPhoto()">❮</button>
+            <button class="arrow next" onclick="nextPhoto()">❯</button>
+        </div>
+        <br>
+        <button onclick="goToSlide(2)">Next 💕</button>
+    </div>
+
+    <!-- SLIDE 3 (Message) -->
+    <div class="slide">
+        <div class="card message">
+            <h3 style="text-align:center;">Happy Valentine’s Day, baby ❤️</h3>
+            <br>
+            Denden, I just want you to know how thankful I am to have you in my life.
+            Every day with you feels special, but today I want to remind you how much you truly mean to me.
+            You make my world brighter, my problems lighter, and my heart so much happier.
+            <br><br>
+            Baby, your smile is my favorite thing, your laugh is my favorite sound,
+            and your love is the best gift I could ever ask for.
+            Thank you for loving me, understanding me, and staying by my side through everything.
+            <br><br>
+            I promise to keep choosing you, appreciating you,
+            and loving you more and more each day.
+            You are my Valentine today and always.
+            <br><br>
+            <b>I love you so much, baby. Happy Hearts Day, Denden ko 💖</b>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+/* Slide Navigation */
+function goToSlide(index) {
+    document.getElementById("container").style.transform =
+        "translateX(-" + (index * 100) + "vw)";
+}
+
+/* NO Button Movement */
+function moveNo() {
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * 200 + "px";
+    noBtn.style.top = Math.random() * 100 + "px";
+}
+
+/* Photo Gallery */
+let currentPhoto = 0;
+const photos = document.querySelectorAll(".gallery img");
+
+function showPhoto(index) {
+    photos.forEach(p => p.classList.remove("active"));
+    photos[index].classList.add("active");
+}
+
+function nextPhoto() {
+    currentPhoto = (currentPhoto + 1) % photos.length;
+    showPhoto(currentPhoto);
+}
+
+function prevPhoto() {
+    currentPhoto = (currentPhoto - 1 + photos.length) % photos.length;
+    showPhoto(currentPhoto);
+}
+
+/* Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
